@@ -22,7 +22,8 @@ If sections become interchangeable without their words, reconsider whether the s
 - Group by meaning with proximity before adding borders or containers.
 - Use tight internal spacing and more generous separation between distinct groups.
 - Place headings closer to the content they introduce than to the preceding section.
-- Align meaningful edges: labels, text baselines, controls, and image boundaries should share a clear structure.
+- Align intended peers by their visible bounds or text baselines, not by incidental wrappers or hit areas. For plots, use the plot frame or axis, not data marks. Preserve intentional offsets.
+- When repeated alignment drift has a common cause, fix the shared layout rule rather than nudging individual items.
 - Keep decorative grids, dots, and rules distinct from meaningful rows or chart lines. Reduce pattern detail behind text when it impairs reading.
 - Inspect rendered shapes before making optical corrections; mathematical centering is not always perceptual centering.
 - Use empty space for priority, pacing, or separation, not to compensate for missing content.

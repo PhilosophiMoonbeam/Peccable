@@ -39,6 +39,7 @@ Read when improving labels, navigation, forms, errors, onboarding, long text, tr
 ## Visual meaning
 
 - Keep the depicted product, variant, material, and state consistent with nearby copy and selected controls; identify unavailable views instead of showing a different option as selected.
+- When a depiction calls for a specific medium, use its characteristic marks and textures, such as hatching for tone in an engraving.
 - Distinguish brand marks, file-type icons, and interface actions. Use a clear text label when the available mark would misidentify the item.
 - Use a diagram to explain relationships, direction, or sequence; show the relevant interface when the question is what the user sees or does.
 

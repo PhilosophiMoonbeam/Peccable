@@ -21,6 +21,8 @@ Qualify measurements inferred only from source. An unresolved CSS custom propert
 
 A clean scan covers only checks executed on the named target; name skipped or unsupported checks. When comparing runs, disclose material changes to targets, contexts, rules, and exclusions. Fewer findings under reduced coverage do not prove a fix.
 
+Recheck an earlier finding at its affected location and state before calling it resolved. Omission from a later review does not prove a fix; if you cannot recheck, leave the finding unverified. Do not wait for a recheck to act on a reported defect.
+
 Separate a newly observed issue from an introduced regression. Without relevant before-state evidence, leave attribution unknown. Unknown origin neither proves a regression nor authorizes unrelated repairs; assess in-scope blockers on their impact.
 
 Existing screenshots or visual-regression fixtures can establish incumbent appearance when their route, state, theme, and freshness are known. Compare them with current components, assets, and tokens; stale captures cannot resolve conflicts with the implementation.
@@ -33,7 +35,7 @@ An accepted viewport settles its intentional local visual choices; do not reopen
 
 - Map each scoped reference region to layout and component relationships: content width, alignment, type scale and wrapping, spacing, control dimensions, image crop, and repeated treatments. Account for image scaling; a pixel in a resized capture is not automatically a CSS pixel.
 - Use legible reference copy when it is authorized content. Resolve unclear text against available content sources; generated names, testimonials, prices, and metrics are not factual authority.
-- Compare corresponding reference and rendered regions at matching viewport, theme, and state. Correct structural discrepancies before local decoration; resolve unseen responsive and interaction behavior from project requirements rather than treating a static image as a complete specification.
+- Compare corresponding reference and rendered regions at matching viewport, theme, and state. If the overview hides differences in type, material, or control treatment, compare the corresponding details at comparable display scale. Correct structural discrepancies before local decoration; resolve unseen responsive and interaction behavior from project requirements rather than treating a static image as a complete specification.
 - Compare media with its designated target for subject, placement, scale, palette, and visual treatment. Correct drift against scoped requirements rather than treating a decodable file as a fidelity pass.
 - For transparent media, verify real alpha rather than a painted checkerboard. Inspect composites on light and dark grounds: intended solid paint stays opaque, interior holes reveal the background, and fine edges avoid halos. Check glass and soft shadows for convincing translucency; partial alpha alone does not establish it.
 
@@ -50,6 +52,7 @@ Before trusting inspection or a capture:
 - Bind findings to the element and state actually observed, not just a selector. If content moves, disappears, or is replaced before confirmation, preserve the original observation separately from the unverified current result; do not transfer evidence to a replacement or infer a fix from disappearance. Reobserve only when tools and assignment authority permit.
 - Allow loading and entrance motion to settle; separately inspect intentional loading or motion states when relevant.
 - Open the capture and check for blank regions, missing assets, clipping, wrong scroll position, and mislabeled screenshots.
+- If a capture omits or misrepresents the relevant state, observe it directly or recapture it when authorized. A clipped capture does not establish a clipped layout. If a valid capture shows an interface defect, fix the interface.
 - Verify required assets appear in their intended roles; source references or concealed pixels do not establish rendered presence.
 - Judge visibility against the authorized treatment, including subtle art, cropping, gradients, SVG, and low opacity. A visual target alone does not mandate a particular asset.
 - Capture the whole scoped surface or its important regions, not only the flattering first viewport.

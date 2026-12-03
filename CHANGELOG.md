@@ -6,6 +6,8 @@ Peccable is a deliberately divergent fork replacing upstream Impeccable's comman
 
 ### Changed
 
+- Refined four existing references: align visible peers, preserve the cues of a specified medium, trace design claims to their sources, and distinguish a verified fix from a missing observation. Inspect comparable reference and render details when an overview hides differences. The entrypoint and installation model are unchanged.
+
 - Adapted compatible Impeccable guidance in the existing focused references: optical and resilient text, composited color and preview themes, stable hover and painted transitions, account-aware onboarding, source-safe copy, locale and direction semantics, temporal metric context, integration contracts, token scope, and evidence attribution. Kept the portable entrypoint, reference set, notices, installation model, and runtime unchanged.
 - Refreshed compatible Taste guidance in seven existing references with 20 focused craft claims: information-bearing imagery and visual meaning, stable text layout, motion purpose/pause/static/accessibility behavior, supported copy, component identity, scoped performance evidence, and task-outcome/build/capture inspection. Updated the Content load trigger/index and reviewed-source pin without adding references, resources, runtime dependencies, or installation changes. Source comparison and structural checks do not establish design efficacy, context savings, or adoption.
 - Split repository instructions into always-needed rules in `AGENTS.md` and directly indexed, task-triggered procedures in `docs/skill-maintenance.md` and `docs/verification.md`. Preserved contribution, packaging, upstream, verification, and evaluation requirements; the lifecycle block and installed payload are unchanged. Task-specific sections are required before the relevant action, not loaded for every task.
@@ -45,6 +47,8 @@ Peccable is a deliberately divergent fork replacing upstream Impeccable's comman
 
 ### Reference review
 
+- Compared Taste [f6b76575 through 952435f6](https://github.com/Leonxlnx/taste-skill/compare/f6b76575f949707b4e3c37cd86cb44b0b98643e8...952435f63acece7d2fcb4b4d3c1786c1c43603e0): seven commits changed only README sponsorship and two sponsor marks. Advanced the reviewed revision without adapting guidance.
+
 - Compared Taste [12af471f627f866411b4bd785b19646d3672784c...f6b76575f949707b4e3c37cd86cb44b0b98643e8](https://github.com/Leonxlnx/taste-skill/compare/12af471f627f866411b4bd785b19646d3672784c...f6b76575f949707b4e3c37cd86cb44b0b98643e8): 67 commits and 1,674 net changed paths. Routing covered 1,523 text units and 151 deterministic media exclusions, with zero classification errors: 1,264 excluded, 197 craft candidates, and 62 mixed candidates. These labels route review, not adoption.
 - Investigated all 508 escalated file units: 42 guidance/resource documents and 466 asset/tool units, including all 115 capped originals at the reported document, mechanism, or metadata depth. The other 1,015 text units were not manually scanned. This bounded review is not a full-byte runtime, catalog-recipe, shader, vector, image, license-page, or behavior audit.
 - Selected 20 distinct craft claims from 23 source proposals for the existing task-triggered references. Omitted company-website-only scope, bundled site/fragment/render kits, required starters, finish gates/hooks/waivers, fixed rounds or screen geometry, mandatory motion/effect/photo counts, catalogs/dealers/history, framework/provider presets, arbitrary style/font/color bans, fabricated facts or success, and concealed stand-ins. Removed source catalogs/docs do not remove existing Peccable craft or revive retired APIs. Source studies and metadata establish neither Peccable efficacy, context savings, nor adoption; no optional resources, release/version, or upstream-ledger change follows.
@@ -57,7 +61,13 @@ Peccable is a deliberately divergent fork replacing upstream Impeccable's comman
 
 ### Upstream review
 
-#### Current review: 2a26f1c5 through d41d9860
+#### Current review: d41d9860 through 33b3a1724
+
+- Compared [d41d9860 through 33b3a1724](https://github.com/pbakaus/impeccable/compare/d41d9860b0094dcb68030657da63461212835aaa...33b3a1724d2b6af8bb89c3a26058d36129cb0583): 1,074 commits and 1,633 net path changes. Classified 1,617 text units with no errors and excluded 16 media, font, or lock paths.
+- Escalated 1,610 units, including all 422 capped diffs. Reviewed authored guidance and relevant mechanisms; assessed replicas, runtime, and fixtures at structural or mechanism depth. This is an endpoint comparison, not an intermediate-commit, runtime, or security audit.
+- Adapted evidence checks and design diagnoses without importing the detector, alignment thresholds, a mandatory finish reviewer, report storage, comp gates, style bans, or required design documents. Existing contrast, authority, and responsive guidance still applies. No optional resources or dependencies were added.
+
+#### Review: 2a26f1c5 through d41d9860
 
 - Compared [2a26f1c50b9c4f86d10c0fec8f74cf523a2236e7...d41d9860b0094dcb68030657da63461212835aaa](https://github.com/pbakaus/impeccable/compare/2a26f1c50b9c4f86d10c0fec8f74cf523a2236e7...d41d9860b0094dcb68030657da63461212835aaa), fetched 2026-11-16: 908 commits and 2,428 net tracked-path changes. The observed fork divergence of 1,337 upstream commits is not the new review interval; the single-entry ledger supplied the baseline.
 - Judged all 2,424 text units under a rubric frozen before bulk loading, with no final item errors. Deterministically excluded two dependency locks and two binary files. Advisory routes, not adoption decisions:

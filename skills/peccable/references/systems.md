@@ -6,7 +6,7 @@ Read when consolidating repeated UI, extracting tokens or components, extending 
 
 - Inspect the affected surface's styles, theme, tokens, shared components, assets, and existing documentation.
 - Infer authority from consistent implementation and current rendered behavior, not a required filename.
-- Treat existing documentation as evidence; resolve conflicts against the intended current system, not stale prose.
+- Treat existing design documentation as evidence. Read only the relevant sections of long documents, and trace named tokens and source paths to their definitions before relying on the documentation. Resolve conflicts against the intended current system, not stale prose.
 - Follow the project's directory structure, naming, imports/exports, styling approach, and component conventions.
 - Prefer the incumbent system for refinement. Do not rename scales, replace icon sets, or add a theme layer merely for tidiness.
 - Use supplied, licensed, or original assets. Borrow reference rhythm and treatment rather than unrelated identity; reuse distinctive marks, slogans, or visual assets when the task and rights permit.
