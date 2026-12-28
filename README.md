@@ -133,7 +133,9 @@ Verdicts were advisory. Canonical contracts were manually confirmed before the c
 
 ## Maintainer validation
 
-There is no runtime build or generation step. From the repository root, maintainers run:
+There is no runtime build or generation step. See [Maintenance gates](docs/verification.md#maintenance-gates) for prerequisites and coverage. A passing CI run can skip browser tests when the runner lacks the required browser setup; skipped tests are not verified browser coverage.
+
+From the repository root, maintainers run:
 
 ```sh
 python3 scripts/check.py
