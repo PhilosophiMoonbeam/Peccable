@@ -27,3 +27,5 @@ Thumbs.db
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
