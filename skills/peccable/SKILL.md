@@ -105,7 +105,7 @@ Identify the target, state, and freshness of existing captures; they do not prov
 Never claim a source-only result is visually verified, fully accessible, or ready to ship without the required evidence.
 User-reported defects and captures are evidence; address them rather than rerunning checks merely to disprove the report.
 
-When rendered evidence needs exact page or element geometry or a scoped reflow check, optionally use the [layout measurement script](scripts/measure.js) with an existing authorized browser evaluator.
+For a trusted, authorized loopback HTTP fixture, optionally use the [UI evidence CLI](scripts/evidence.mjs) to inspect, capture, or compare named cases; see Quality below for invocation and limits. For live or authenticated web contexts, use existing authorized browser tools, including the [layout measurement script](scripts/measure.js) for exact geometry or scoped reflow. Use available native inspection tools for native surfaces.
 
 ## Load references when their task arises
 

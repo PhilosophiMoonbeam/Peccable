@@ -4,6 +4,10 @@
 
 Peccable is a deliberately divergent fork replacing upstream Impeccable's command-driven product with one autonomous Agent Skill named `peccable`.
 
+### Added
+
+- Added an optional agent-operated UI evidence CLI. `capture` runs named viewport and state cases against an authorized local preview and saves screenshots with measurements; `inspect` returns measurements without writing a bundle; `compare` reports geometry and pixel changes between compatible captures offline. The CLI reuses installed browser tooling and `measure.js`, not a user session or dashboard. It adapts capture and state evidence from Impeccable and matched viewport and scroll observations from Taste without porting either engine, imposing design decisions, or claiming outcome improvements.
+
 ### Changed
 
 - Refined existing visual and interaction guidance: show meaningful product work in scaled mockups, preserve wordmark and subject hierarchy and the context of price and action terms, inspect settled and actual-scale states, and verify the results of copy, retry, and picker actions. Distinguish uncaptured evidence from a clear result, and do not infer contrast ratios from compressed captures.

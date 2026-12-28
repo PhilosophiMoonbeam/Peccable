@@ -61,7 +61,47 @@ Before trusting inspection or a capture:
 
 Name runtime and context precisely: for example, “Chromium at 1440 and 390 CSS pixels; pointer and synthesized touch,” not “tested on desktop and iPhone.” Emulated Chromium touch proves neither Safari behavior nor real-device ergonomics; name untested contexts. A screenshot cannot prove submission, dragging, keyboard operation, screen-reader behavior, or data persistence.
 
+### Optional UI evidence CLI
+
+Use `scripts/evidence.mjs` for repeatable measurements or viewport captures. Run `capture` and `inspect` only against a trusted, authorized loopback HTTP fixture (`127.0.0.1`, `localhost` using IPv4, or `[::1]`). The tool forwards browser HTTP GET and HEAD requests only to the planned origin. This is not a security sandbox or a no-write guarantee: even a GET can change server state. Keep secrets out of plans, output, and captures. Report blocked dependencies and resulting gaps.
+
+Set `SKILL_DIR` to the installed `peccable` directory. Only this CLI needs Node.js 22.2 or newer. `inspect` and `capture` also need Playwright and an installed Chrome or Chromium. An existing `playwright-cli` on `PATH` can supply its Playwright package. To override discovery, pass `--playwright` with an absolute path to a trusted module entry or `--browser` with an absolute path to a trusted browser executable. The tool installs nothing. Offline `compare` and `--help` need neither Playwright nor a browser. See `node "$SKILL_DIR/scripts/evidence.mjs" --help` for the schema and limits.
+
+For example, save this plan as `evidence-plan.json` in your authorized working area. Use the actual fixture origin, route, and selectors supported by the project:
+
+```json
+{
+  "version": 1,
+  "origin": "http://127.0.0.1:4173",
+  "cases": [{
+    "id": "catalog-narrow-scrolled",
+    "path": "/catalog",
+    "viewport": {"width": 390, "height": 844},
+    "ready": "#catalog",
+    "observe": ["#products"],
+    "scrollY": 400
+  }]
+}
+```
+
+```sh
+node "$SKILL_DIR/scripts/evidence.mjs" inspect --plan evidence-plan.json
+node "$SKILL_DIR/scripts/evidence.mjs" capture --plan evidence-plan.json --out evidence-before
+# After the authorized change, capture again with the same case settings.
+node "$SKILL_DIR/scripts/evidence.mjs" capture --plan evidence-plan.json --out evidence-after
+node "$SKILL_DIR/scripts/evidence.mjs" compare --before evidence-before --after evidence-after
+```
+
+- Each case starts in a fresh headless Chromium context at device pixel ratio 1. Color scheme, reduced motion, forced colors, and screen/print emulate CSS media only. Neither these settings nor a narrow viewport test a device, touch, browser zoom, or assistive technology.
+- Use simple single tag, class, or ID selectors. Limit `click`, `hover`, and `focus` to visible, actionable fixture targets explicitly authorized for that interaction. For a settled state, choose a `ready` selector that uniquely matches a visible element signaling that state after actions and scrolling. Neither a case label nor a visible match proves the intended state loaded.
+- Animations still run. After readiness, `capture` measures immediately before and after taking the PNG. If measured geometry, media, or scroll changes, the case is unavailable and no PNG is saved. Matching measurements do not prove stable paint. Inspect continuous motion directly in an existing authorized browser.
+- `inspect` returns measurements without artifacts. `capture` needs a new directory under an existing parent. It writes one viewport PNG per successful case, then `manifest.json` matching stdout. Name separate cases for explicit scroll positions and confirm actual scroll in the measurements. The tool does not stitch, retouch, or score captures.
+- `compare` matches case IDs and requires compatible runtimes, case settings, observed environments, and actual CSS scroll. Confirm the fixtures correspond: origins and plan timeouts can differ. Review geometry and exact pixel differences alongside the images and coverage; they do not establish cause or quality.
+- Read the versioned JSON on stdout even on nonzero exit. `ok` (0) means all cases were observed or compared. For `partial` (1), keep usable evidence and report each unavailable or non-comparable case. For `error` (2), report the command failure; do not use incomplete output as a bundle. Differences alone are not failures. Even on `ok`, check blocked requests, target statuses, and unsupported readings; unknown is not equality.
+
 ### Optional layout measurement
+
+Prefer existing authorized browser tools for live or authenticated web sessions or when the CLI is unavailable. Use native inspection tools for native surfaces.
 
 For exact geometry or scoped reflow, confirm the sanctioned preview's route, state, effective viewport and zoom or text settings. On the host, read `scripts/measure.js` from this trusted installed skill root as exact text into `source`. Send either whole expression through the existing browser tool's expression evaluator (`evaluate`):
 

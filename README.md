@@ -41,7 +41,7 @@ export SKILLS_DIR='/absolute/path/to/configured/skills'
 
 The installed directory must be named `peccable`, matching the skill's frontmatter name. If that destination already exists, the installation stops without replacing it. Review and move an older installation deliberately before installing again. Follow your harness's documented discovery or activation procedure; if it supports explicitly loading a skill file, point it at the installed `peccable/SKILL.md`.
 
-Everything shipped lives in `skills/peccable/`: `SKILL.md`, twelve focused references in `references/`, `scripts/measure.js`, `LICENSE`, and `NOTICE.md`. Copying the entire directory includes the optional measurement script. Repository maintenance scripts, tests, evaluations, and documentation do not ship and are not runtime dependencies.
+Everything shipped lives in `skills/peccable/`: `SKILL.md`, twelve focused references in `references/`, the optional evidence tools and their support modules in `scripts/`, `LICENSE`, and `NOTICE.md`. Copy the entire directory so the evidence CLI has its sibling modules and layout probe. Repository maintenance scripts, tests, evaluations, and documentation do not ship and are not runtime dependencies.
 
 ## Use ordinary tasks
 
@@ -89,7 +89,14 @@ Guidance uses terse, complete Standard Technical English: concise sentence-case 
 skills/peccable/          # shipped: copy this entire directory
     SKILL.md
     references/          # twelve focused references
-    scripts/measure.js   # optional browser layout measurements
+    scripts/
+        evidence.mjs        # inspect, capture, and compare
+        evidence-input.mjs  # plan and input validation
+        capture.mjs         # fixture browser runtime
+        preview-proxy.mjs   # scoped HTTP forwarding
+        compare.mjs         # offline capture comparison
+        png.mjs             # PNG validation and pixel comparison
+        measure.js          # standalone web layout probe
     LICENSE              # identical copy of the root license
     NOTICE.md
 scripts/check.py         # repository maintenance only
@@ -104,9 +111,13 @@ LICENSE                  # unchanged repository license
 
 ### What this fork removes
 
-The old CLI and installer, deterministic detector engine, browser extension and live-variant tooling, provider integrations, generated distributions, command menus and aliases, and initialization/state machinery are not included. The skill does not supply browser automation or provision a browser or model provider.
+The old design-command CLI and installer, deterministic detector engine, browser extension and live-variant tooling, provider integrations, generated distributions, command menus and aliases, and initialization/state machinery are not included. The skill does not provision browsers or model providers.
 
-The same optional `scripts/measure.js` ships in the authored source and the installed skill. If the harness already has a browser expression evaluator and access to an authorized preview, the agent can use it for read-only layout measurements. The script is not a CLI or a replacement detector and adds no installation dependencies. Without that evaluator or preview, the agent continues with available evidence and reports what it could not measure.
+### Optional UI evidence
+
+The [UI evidence CLI](skills/peccable/scripts/evidence.mjs) can inspect or capture named viewport cases on a trusted, authorized loopback HTTP fixture and compare compatible captures offline. It is not a security sandbox, live-session tool, or quality scorer. Node.js 22.2 or newer is required only for the evidence CLI; capture and inspect also use already-available Playwright and an installed Chrome or Chromium. The tool installs nothing. The agent can invoke it directly as described in [Quality](skills/peccable/references/quality.md#optional-ui-evidence-cli).
+
+On an authorized web preview, the optional [layout probe](skills/peccable/scripts/measure.js) works with an existing browser expression evaluator, including when a live or authenticated context cannot be covered by the CLI. Use native inspection tools for native surfaces. Without the applicable runtime or access, continue with available evidence and report what could not be observed.
 
 ### Assessment behind the cutover
 
