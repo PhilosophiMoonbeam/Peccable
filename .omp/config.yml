@@ -1,2 +1,14 @@
 todo:
   enabled: false
+
+lsp:
+  requestTimeout: 40
+
+task:
+  agentAdvisor:
+    architect: "off"
+    task: true
+    security-reviewer: opencode-go/deepseek-v4.1-flash
+  agentPrewalk:
+    task: openai-codex/gpt-6.3-astra
+  disabledAgents: []

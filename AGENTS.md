@@ -1,11 +1,14 @@
 # Repository guidelines
 
-This project uses **bd** (`beads`) for issue tracking. Organize and execute work with best possible concurrency, multi-agent fanouts whenever applicable.
+To ensure focused attention in your work we always prefer effective Progressive Disclosure schemes and Terse-yet-complete Standard Technical English prose.
+
+This project uses **bd** (beads) for issue tracking. Execute concurrent work using multi-agent fanouts whenever applicable to do so.
 
 <!-- beads-integration:start -->
 ## Planning Work - Beads bootstrap
 
 Use `bd` for all project task tracking, not TodoWrite, TaskCreate, or Markdown TODO lists. Read your available `beads` skill. Run `bd prime` when Beads context is missing or stale. Keep persistent project knowledge in Beads with `bd remember`, not `MEMORY.md` or ad hoc memory files.
+Use OMP `todo` only for native mechanics such as an active prewalk gate, never as a second project ledger. See [durable backlog and session handoff](docs/agent-operations.md#durable-backlog-and-session-handoff).
 <!-- beads-integration:end -->
 
 ## Source and scope
