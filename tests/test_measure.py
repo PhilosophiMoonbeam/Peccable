@@ -210,6 +210,9 @@ class MeasureTests(unittest.TestCase):
                 capture_output=True, encoding="utf-8", errors="replace", timeout=15,
             )
             if run.returncode != 0:
+                if any(":FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:" in line
+                       and "] No usable sandbox!" in line for line in run.stderr.splitlines()):
+                    raise unittest.SkipTest("Chromium could not start with its sandbox enabled on this host")
                 raise AssertionError(f"Chromium exited with {run.returncode}:\n{run.stderr}")
 
         parser = EvidenceParser()
