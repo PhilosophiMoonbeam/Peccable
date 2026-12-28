@@ -88,7 +88,8 @@ Use the project's spacing token and a content-appropriate minimum. `auto-fit` ex
 - Use actual product views, artifacts, photography, or illustration when the subject needs visual evidence.
 - When part relationships matter, establish the product or workflow as a whole before relying on isolated detail views.
 - Do not substitute a decorative gradient, placeholder chart, or unrelated stock scene for what the visitor needs to understand.
-- Choose crop, aspect ratio, and scale to preserve the subject and its relationship to text; inspect every responsive crop. Inspect information-bearing imagery at its displayed size. Keep identifying features and the demonstrated action or result clear of crops, fades, overlays, and frame edges; crop supporting context instead.
+- Choose crop, aspect ratio, and scale to preserve the subject and its relationship to text; inspect every responsive crop. Keep identifying features and the demonstrated action or result clear of crops, fades, overlays, and frame edges; crop supporting context instead.
+- Inspect information-bearing imagery at its final displayed size. In a scaled product view, can readers make out the change or value that demonstrates the feature? Enlarge that detail if needed. Incidental lettering need not be readable, and a pictured control is not a working one.
 - When an effect needs the subject's organic edge, use an actual cut-out or image-derived matte, not an arbitrary geometric mask.
 - Separate foreground, frame, and background when they must vary independently for responsive placement, motion, or changing content. A frame opening should reveal the intended layer behind it, not a baked-in view that conflicts with that behavior.
 - Use geometry for diagrams and shapes whose structure conveys meaning.

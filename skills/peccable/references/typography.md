@@ -19,6 +19,7 @@ Use the fewest roles with unmistakable differences; reuse existing project token
 
 - Combine size, weight, space, and tone. Size alone cannot express every level of importance.
 - Distinguish adjacent roles at a glance without turning routine labels into display typography.
+- A wordmark can lead when the name is the message. When a heading carries the message, check that the mark does not draw attention away from it.
 - Keep each role stable across repeated components and states.
 - Use semantic headings for document structure; visual size need not mechanically mirror heading rank.
 - Make labels and metadata subordinate without making them faint or unreadably small.
@@ -32,6 +33,7 @@ Restraint means fewer competing weights and clearer spacing, not equal sizes for
 
 - Around 1rem is a useful web body starting point, not a universal minimum for every dense label or a substitute for testing readability.
 - Start prose around 45–75 characters per line. Adjust for the face, language, audience, and content; short UI labels are not prose.
+- Set a `ch` measure on the element with the intended font and size. A wrapper using body type can make a display quote wrap word by word.
 - Assess reading measure from the text and line breaks actually rendered with loaded fonts, CSS whitespace handling, and script shaping.
 - Raw DOM text can include hidden content, style/script source, and indentation that never appears. Code units are not necessarily visible characters; source counts alone do not establish reading measure.
 - Wider lines usually need more leading. Start body line height around 1.4–1.6; inspect actual paragraphs rather than applying one ratio everywhere.

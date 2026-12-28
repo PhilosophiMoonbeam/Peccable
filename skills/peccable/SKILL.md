@@ -105,6 +105,8 @@ Identify the target, state, and freshness of existing captures; they do not prov
 Never claim a source-only result is visually verified, fully accessible, or ready to ship without the required evidence.
 User-reported defects and captures are evidence; address them rather than rerunning checks merely to disprove the report.
 
+When rendered evidence needs exact page or element geometry or a scoped reflow check, optionally use the [layout measurement script](scripts/measure.js) with an existing authorized browser evaluator.
+
 ## Load references when their task arises
 
 Read only the references needed for the current decision. Each is self-contained; return here for the full map.

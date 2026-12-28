@@ -9,7 +9,7 @@ Read when designing task flows, navigation, forms, onboarding, destructive actio
 - Preserve authorized functionality and information architecture; simplification removes obstacles, not necessary capabilities.
 - Use hierarchical navigation for parent–child relationships, peer destinations for peer sections, and sequences only for dependent steps.
 - Keep location visible through a title, selected destination, breadcrumb, or step indicator appropriate to the surface.
-- Co-locate decision evidence and controls; do not require users to remember values from another screen.
+- Co-locate decision evidence and controls; do not require users to remember values from another screen. On narrow screens, keep a changing preview or total near its picker so users can compare options without scrolling back and forth.
 - Make the primary next action prominent at the current decision point without hiding useful alternatives.
 - Group related choices and disclose advanced options when relevant; no universal option-count limit applies.
 - Remove redundant steps, competing emphasis, and meaningless containers; retain necessary domain complexity.
@@ -54,7 +54,7 @@ For every data-bearing or mutating interaction, cover applicable states and tran
 - Treat expired authentication separately from insufficient permissions; preserve a safe return path and unsaved work where possible.
 - Handle out-of-order responses so stale searches or selections cannot overwrite newer results.
 - Use optimistic updates only when rollback and conflict handling are credible; show and recover from rejection.
-- Offer retry only when the operation can be retried safely; account for an uncertain result after a lost response.
+- Offer retry only when the operation can be retried safely; account for an uncertain result after a lost response. A retry offered for a named panel or item should retry that scope without resetting unrelated work.
 - Do not promise offline editing, queued writes, or automatic recovery unless the product actually implements them.
 
 ## Forms and destructive actions
@@ -99,5 +99,6 @@ For every data-bearing or mutating interaction, cover applicable states and tran
 - Open, close, and reopen modals, including nested dialogs and popovers; confirm the topmost overlay is visible and usable by keyboard and touch while outside content remains inert where required.
 - Dismiss nested overlays and then their parent; check meaningful focus restoration at each step and ensure no stale focus trap steals input after closing or reopening.
 - Exercise double submission, slow/offline responses, stale results, empty data, and very large collections.
+- For a copy control, verify the clipboard receives the intended value, not just the displayed abbreviation or a success message. Announce success only after the write succeeds; where possible, leave the value selectable if copying fails.
 - For custom controls, complete tap, drag, scroll-across, cancellation, and next-gesture recovery; screenshots cannot prove these.
 - Confirm simplification preserves the task and that a returning user can bypass education without losing access.

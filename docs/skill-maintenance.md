@@ -2,7 +2,9 @@
 
 ## Payload edits
 
-The canonical installable source, [`skills/peccable/`](../skills/peccable/), contains `SKILL.md`, twelve focused files in `references/`, `LICENSE`, and `NOTICE.md`. The frontmatter name is `peccable`, matching the source and installation directory names. The current skill calls no scripts.
+The canonical installable source, [`skills/peccable/`](../skills/peccable/), contains `SKILL.md`, twelve focused files in `references/`, `scripts/measure.js`, `LICENSE`, and `NOTICE.md`. The frontmatter name is `peccable`, matching the source and installation directory names.
+
+The measurement script is an optional read-only resource for an authorized preview. The installed copy, like the authored source, requires an existing browser expression evaluator only when used. It adds no installation dependencies and does not provision a browser or automation. When unavailable, continue with other evidence and report the measurement gap.
 
 The authored distribution stays separate from repository discovery paths `agents/skills/` and `.agents/skills/` to avoid intentional frontend-skill auto-loading during maintenance; neither the standard nor this layout guarantees discovery across all harnesses.
 
@@ -16,7 +18,7 @@ The [data-interface reference](../skills/peccable/references/data-interfaces.md)
 
 Preserve root `LICENSE` byte-for-byte; bundle an identical license copy at [`skills/peccable/LICENSE`](../skills/peccable/LICENSE). Retain upstream and third-party attribution, including applicable license text, in [`skills/peccable/NOTICE.md`](../skills/peccable/NOTICE.md); do not duplicate that notice at the root.
 
-Installation must create only the configured skills directory's `peccable` destination, refuse existing destinations, and copy all `skills/peccable/.`, including future referenced scripts or assets but excluding repository maintenance files. `scripts/check.py`, `tests/`, `evals/`, `.github/`, and root documentation are maintenance-only, not installed. Repository-only documentation is not a runtime resource.
+Installation must create only the configured skills directory's `peccable` destination, refuse existing destinations, and copy all `skills/peccable/.`, including `scripts/measure.js`. `scripts/check.py`, `tests/`, `evals/`, `.github/`, and repository-only documentation are maintenance-only, not installed or required at runtime.
 
 ## Upstream sync
 

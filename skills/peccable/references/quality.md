@@ -19,7 +19,7 @@ Distinguish evidence types:
 
 Qualify measurements inferred only from source. An unresolved CSS custom property leaves the affected measurement unknown; do not substitute a guessed value and report it as a measurement or defect.
 
-A clean scan covers only checks executed on the named target; name skipped or unsupported checks. When comparing runs, disclose material changes to targets, contexts, rules, and exclusions. Fewer findings under reduced coverage do not prove a fix.
+A clean scan covers only checks completed on the named target. Report skipped, unsupported, or incomplete runtime measurements as not measured, with the affected scope and reason. Zero findings does not clear an unchecked element or state. When comparing runs, disclose material changes to targets, contexts, rules, and exclusions. Fewer findings under reduced coverage do not prove a fix.
 
 Recheck an earlier finding at its affected location and state before calling it resolved. Omission from a later review does not prove a fix; if you cannot recheck, leave the finding unverified. Do not wait for a recheck to act on a reported defect.
 
@@ -60,6 +60,22 @@ Before trusting inspection or a capture:
 - Stitched or altered captures do not establish unmodified scroll behavior. Disclose hidden or repositioned product elements and uncaptured regions; inspect affected sticky controls and overlaps in an unmodified viewport when that behavior is in scope and inspection is authorized. Hiding product elements is not a fix.
 
 Name runtime and context precisely: for example, “Chromium at 1440 and 390 CSS pixels; pointer and synthesized touch,” not “tested on desktop and iPhone.” Emulated Chromium touch proves neither Safari behavior nor real-device ergonomics; name untested contexts. A screenshot cannot prove submission, dragging, keyboard operation, screen-reader behavior, or data persistence.
+
+### Optional layout measurement
+
+For exact geometry or scoped reflow, confirm the sanctioned preview's route, state, effective viewport and zoom or text settings. On the host, read `scripts/measure.js` from this trusted installed skill root as exact text into `source`. Send either whole expression through the existing browser tool's expression evaluator (`evaluate`):
+
+```js
+await evaluate(`(${source})()`); // Page only; no element scan
+const selector = '#checkout';
+await evaluate(`(${source})(${JSON.stringify(selector)})`); // Page and one target
+```
+
+Install nothing, inject no code into the product, and do not start or manage browser sessions for this. If unavailable, failed, or timed out, use authorized rendered inspection instead. Without a runtime, limit claims to source facts; leave geometry and reflow unmeasured.
+
+- **Scope:** Omit the selector or supply one tag, class, or ID (1–128 characters total, matching `[.#]?[A-Za-z_][A-Za-z0-9_-]*` in full). Version 1 `status` is `invalid-input`, `unavailable` (with `reason`), or `observed`. Unsupported optional readings are `null`.
+- **Target:** Even with an observed page, check `target.status` separately when requested: `observed`, `missing`, `ambiguous`, `no-box` (distinct from zero size), or `scan-limit`. The scan stops at a second match or 4,096 light-DOM elements in document order including the root. `scan-limit` means more remained; absence or uniqueness is unproven.
+- **Interpretation:** Geometry uses current-runtime CSS pixels. Distinguish the layout viewport from `viewport.visual`. The transformed `rect` is viewport-relative. For the standards-mode root (`html`), client sizes describe the layout viewport and scroll sizes describe the document. Other elements report local metrics; an inline box can have zero client dimensions despite visible text. A local scroller may be intentional; zero `extraX` cannot rule out clipped text. Computed CSS font size does not prove text zoom. Inspect actual rendering, contrast, occlusion, hit areas, and behavior separately. Measurements inform judgment; they neither establish compliance nor change design authority.
 
 ## Assess design effectiveness
 
@@ -116,6 +132,7 @@ Inspect semantic structure or the native accessibility tree:
 ## Contrast, scaling, and input robustness
 
 - Measure actual foreground/background combinations, including states, overlays, gradients, images, and every supported theme affected by the work.
+- Over imagery or variable backgrounds, inspect legibility where the text actually lands. Visual inspection can flag a concern, but compressed screenshots and CSS fallback colors do not establish a numeric ratio. If the actual composited colors cannot be established, leave the ratio unmeasured.
 - For WCAG AA web targets, normal text needs at least 4.5:1 and large text at least 3:1; large means at least 24 CSS pixels, or about 18.7 pixels when bold.
 - Meaningful control boundaries, icons, and other required non-text indicators generally need at least 3:1 against adjacent colors. Apply the standard's actual exceptions; not every decorative border must qualify.
 - Do not use placeholder text as the only label. Inactive-control exemptions do not justify unreadable essential explanations.
@@ -124,6 +141,7 @@ Inspect semantic structure or the native accessibility tree:
 
 - Inspect web text resized to 200% and reflow at narrow effective widths, such as a 320 CSS-pixel viewport or equivalent 400% zoom, where applicable.
 - Keep essential controls and text available without clipping or unnecessary two-dimensional scrolling; genuinely two-dimensional data may need a contained scroll region.
+- At actual browser zoom or text-size settings, check that meaningful labels and values remain complete and understandable, including digits, signs, units, and qualifiers. Exercise intended scroll regions with relevant input methods: reach their contents and continue scrolling the page. Confirm a user-facing problem before treating overflow as a defect; decorative bleed or intentional cropping is not the same as lost content.
 - For native targets, inspect larger system text/accessibility sizes and relevant safe areas, keyboard insets, and orientations.
 - Aim for comfortable targets, often around 44 CSS pixels on web. WCAG 2.2 AA's target-size criterion specifies 24 by 24 CSS pixels or qualifying spacing/exceptions, not a universal 44-pixel compliance rule.
 - Respect platform targets such as 44 points on iOS and 48 dp on Android; inspect spacing and reachability in the actual usage context.

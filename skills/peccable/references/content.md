@@ -5,7 +5,9 @@ Read when improving labels, navigation, forms, errors, onboarding, long text, tr
 ## Meaning before brevity
 
 - Read the entire path, including states before and after the string; isolated copy can misdescribe an interaction.
+- Read summaries and text meant for copying on their own. Retain the subject, timing, and next step where losing the surrounding context would change the meaning.
 - Identify the one fact needed now, the available action, and supporting context that changes the decision.
+- Put decisive terms beside the price or action they qualify. If a monthly rate requires annual payment, say so where people choose the plan.
 - State each idea once. Introductions should add information, not repeat headings.
 - Use plain language, active verbs, and concrete nouns; retain domain terms the audience genuinely knows.
 - Use one term per concept across navigation, forms, help, and errors; avoid literary variation.

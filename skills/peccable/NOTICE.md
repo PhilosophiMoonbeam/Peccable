@@ -47,12 +47,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Browser measurement inspiration
+
+Peccable authored the optional read-only `scripts/measure.js` from scratch. Its evidence boundaries draw on Impeccable's `crates/detect/src/element_measure.rs` and Taste's `look-reflow.mjs` and `look-report.mjs`. No upstream code, assets, or browser sizing policies were copied into the evaluator.
+
 ## Taste Skill
 
 The focused references include guidance distilled and adapted from Leonxlnx's Taste Skill collection. Peccable retains applicable craft, not the collection's mandatory workflows, style restrictions, or tool defaults.
 
 - Original work: https://github.com/Leonxlnx/taste-skill
-- Reviewed revision: https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill
+- Reviewed revision: https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca
 - Original license: MIT
 
 The applicable upstream MIT license text is reproduced below:

@@ -41,7 +41,7 @@ export SKILLS_DIR='/absolute/path/to/configured/skills'
 
 The installed directory must be named `peccable`, matching the skill's frontmatter name. If that destination already exists, the installation stops without replacing it. Review and move an older installation deliberately before installing again. Follow your harness's documented discovery or activation procedure; if it supports explicitly loading a skill file, point it at the installed `peccable/SKILL.md`.
 
-Everything shipped lives in `skills/peccable/`: currently `SKILL.md`, twelve focused references in `references/`, `LICENSE`, and `NOTICE.md`. Copying the entire directory also includes any future referenced scripts or assets added there. Root maintenance scripts, tests, evaluations, specification, and documentation do not ship and are not runtime dependencies; the current skill calls no scripts. Optional resources may be added later if demonstrated useful; they are not promised or currently shipped features.
+Everything shipped lives in `skills/peccable/`: `SKILL.md`, twelve focused references in `references/`, `scripts/measure.js`, `LICENSE`, and `NOTICE.md`. Copying the entire directory includes the optional measurement script. Repository maintenance scripts, tests, evaluations, and documentation do not ship and are not runtime dependencies.
 
 ## Use ordinary tasks
 
@@ -89,6 +89,7 @@ Guidance uses terse, complete Standard Technical English: concise sentence-case 
 skills/peccable/          # shipped: copy this entire directory
     SKILL.md
     references/          # twelve focused references
+    scripts/measure.js   # optional browser layout measurements
     LICENSE              # identical copy of the root license
     NOTICE.md
 scripts/check.py         # repository maintenance only
@@ -96,7 +97,6 @@ tests/                   # repository maintenance only
 evals/                   # repository outcome evaluation only
 .github/                 # repository maintenance only
 docs/                    # repository maintenance instructions; not shipped
-SKILLS_SPEC.md           # retained specification; not shipped
 README.md, AGENTS.md,
 CHANGELOG.md, UPSTREAM.md # repository documentation; not shipped
 LICENSE                  # unchanged repository license
@@ -104,7 +104,9 @@ LICENSE                  # unchanged repository license
 
 ### What this fork removes
 
-The old CLI and installer, deterministic detector engine, browser extension and live-variant tooling, provider integrations, generated distributions, command menus and aliases, and initialization/state machinery are not included. This fork does not scan a page with the old detector, supply browser automation, or provision a model provider. An agent may use tools already available in its harness, but the skill does not install them.
+The old CLI and installer, deterministic detector engine, browser extension and live-variant tooling, provider integrations, generated distributions, command menus and aliases, and initialization/state machinery are not included. The skill does not supply browser automation or provision a browser or model provider.
+
+The same optional `scripts/measure.js` ships in the authored source and the installed skill. If the harness already has a browser expression evaluator and access to an authorized preview, the agent can use it for read-only layout measurements. The script is not a CLI or a replacement detector and adds no installation dependencies. Without that evaluator or preview, the agent continues with available evidence and reports what it could not measure.
 
 ### Assessment behind the cutover
 
@@ -134,11 +136,11 @@ The portable-resource checker defaults to `skills/peccable/` under the repositor
 python3 scripts/check.py "$SKILLS_DIR/peccable"
 ```
 
-The checker validates portable resource integrity; it does not reimplement YAML or Agent Skills specification validation. The boundary regression tests are isolated. The official `skills-ref` validator is pinned to the revision above; Python 3 and `uvx` are maintainer tooling only, not installation or usage prerequisites. Structural checks do not prove design quality or universal harness compatibility.
+The checker validates portable resource integrity; it does not reimplement YAML or Agent Skills specification validation. The boundary regression tests are isolated. Browser measurement regression probes use an existing headless Chrome or Chromium when available; they do not install a browser. The pinned `skills-ref` validator, Python 3, `uvx`, and the browser probes are maintainer tooling only, not installation or usage prerequisites. Structural checks do not prove design quality or universal harness compatibility.
 
 Repository [outcome evaluations](evals/README.md) are maintenance resources, not installation or skill dependencies. The [pilot runner](evals/run-pilot.mjs), [oracle validator](evals/validate-oracles.mjs), [independent review stage](evals/review-pilot.mjs), and [harness protocol](evals/PILOT-HARNESS.md) use an existing Bun/SDK 18.14.2 installation, Linux bubblewrap, kernel ownership leases, and installed Chrome with pinned browser driver. Registration freezes arm snapshots, cases/oracles, environment, model/settings, tools, limits, review instructions, and successful semantic-control and real-provider protocol receipts before 63 matched holdout tasks. The [rubric and adoption rule](evals/RUBRIC.md) remain unchanged.
 
-Two independent blind reviewers and an adjudicator retain assertions, matched preferences, failures, uncertainty, and actual context evidence. The `openai-codex` / `gpt-6.1-sol` selector does not pin vendor weights. The [old exploration](evals/results/exploratory-2026-10-06.md) is exposed and retired; the [V2 pilot](evals/results/pilot-2026-10-31-v2-invalid.md) is invalidated, not rescored. The [completed V3 pilot](evals/results/pilot-2026-10-31-v3.md) is **inconclusive**: oversized review packets, an incomplete trace, and unresolved observations prevent adoption under the unchanged rule. Candidate guidance was not tuned or promoted; no optional payload resources were added. These small synthetic comparisons establish neither quality/context benefit nor real-user efficacy.
+Two independent blind reviewers and an adjudicator retain assertions, matched preferences, failures, uncertainty, and actual context evidence. The `openai-codex` / `gpt-6.1-sol` selector does not pin vendor weights. The [old exploration](evals/results/exploratory-2026-10-06.md) is exposed and retired; the [V2 pilot](evals/results/pilot-2026-10-31-v2-invalid.md) is invalidated, not rescored. The [completed V3 pilot](evals/results/pilot-2026-10-31-v3.md) is **inconclusive**: oversized review packets, an incomplete trace, and unresolved observations prevent adoption under the unchanged rule. That pilot did not lead to tuning or promotion of candidate guidance or to adding optional payload resources. These small synthetic comparisons establish neither quality/context benefit nor real-user efficacy.
 
 The [V3 evidence-repair supplement](evals/results/pilot-v3-evidence-repair.md) qualifies the original failure counts and recovers evidence rejected by the consumer. It records corrected packet delivery and separately versioned oracle observations without changing candidate guidance, original results, or adoption thresholds. Genuine candidate defects still prevent the required all-task success condition; comparative benefit remains unestablished.
 
